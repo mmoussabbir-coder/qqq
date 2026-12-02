@@ -1,0 +1,6 @@
+{
+  "name": "Gravity Protocol — Level Maker & Orbital Campaign",
+  "description": "A 2D physics puzzle-platformer with gravity manipulation, Zero-G thrusters, live BFS wiring puzzles, a 6-pass Canvas 2D lighting engine, and a full interactive level editor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

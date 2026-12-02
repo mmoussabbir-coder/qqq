@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #090c1c;
+    color: #edf6ff;
+    font-family: var(--font-body);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-stroke {
+  text-shadow: 0 2px 6px rgba(4, 7, 18, 0.92), 0 0 1px rgba(4, 7, 18, 0.95);
+}
+
+/* Custom subtle scrollbars for editor palette & modals */
+.gp-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.gp-scroll::-webkit-scrollbar-track {
+  background: rgba(9, 13, 28, 0.5);
+}
+.gp-scroll::-webkit-scrollbar-thumb {
+  background: rgba(110, 132, 200, 0.35);
+  border-radius: 3px;
+}
+.gp-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 255, 200, 0.55);
+}
+
+@keyframes gp-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gp-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gp-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gp-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes gp-unlock-slide {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -16px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, 2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes gp-pop-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gp-heart-danger {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgba(255, 62, 127, 0.4));
+  }
+  50% {
+    transform: scale(1.13);
+    filter: drop-shadow(0 0 8px rgba(255, 62, 127, 0.95));
+  }
+}
+
+@keyframes gp-heart-heal {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  40% {
+    transform: scale(1.32);
+    filter: brightness(1.45) drop-shadow(0 0 8px rgba(138, 255, 200, 0.9));
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes gp-boss-overdrive {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(255, 42, 120, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(255, 42, 120, 0.8));
+  }
+}
+
+@keyframes gp-portrait-talk {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes gp-letterbox-top {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gp-letterbox-bot {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gp-title-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gp-crest-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgba(138, 255, 200, 0.25));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(87, 210, 255, 0.65));
+  }
+}
+
+.animate-gp-backdrop-in {
+  animation: gp-backdrop-in 0.2s ease-out both;
+}
+.animate-gp-modal-in {
+  animation: gp-modal-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-gp-card-in {
+  animation: gp-card-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-gp-toast-in {
+  animation: gp-toast-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-gp-unlock-slide {
+  animation: gp-unlock-slide 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-gp-pop-bump {
+  animation: gp-pop-bump 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-gp-heart-danger {
+  animation: gp-heart-danger 1.05s ease-in-out infinite;
+}
+.animate-gp-heart-heal {
+  animation: gp-heart-heal 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-gp-boss-overdrive {
+  animation: gp-boss-overdrive 1.25s ease-in-out infinite;
+}
+.animate-gp-portrait-talk {
+  animation: gp-portrait-talk 0.22s steps(2, end) infinite;
+}
+.animate-gp-letterbox-top {
+  animation: gp-letterbox-top 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-gp-letterbox-bot {
+  animation: gp-letterbox-bot 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-gp-title-reveal {
+  animation: gp-title-reveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-gp-crest-pulse {
+  animation: gp-crest-pulse 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gp-backdrop-in,
+  .animate-gp-modal-in,
+  .animate-gp-card-in,
+  .animate-gp-toast-in,
+  .animate-gp-unlock-slide,
+  .animate-gp-pop-bump,
+  .animate-gp-heart-danger,
+  .animate-gp-heart-heal,
+  .animate-gp-boss-overdrive,
+  .animate-gp-portrait-talk,
+  .animate-gp-letterbox-top,
+  .animate-gp-letterbox-bot,
+  .animate-gp-title-reveal,
+  .animate-gp-crest-pulse {
+    animation: none !important;
+  }
+  .animate-gp-toast-in,
+  .animate-gp-unlock-slide {
+    transform: translateX(-50%);
+  }
+}
+
